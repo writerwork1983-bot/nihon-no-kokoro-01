@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="感謝・貢献・創造を中心に、共同体意識と個人の尊厳の調和を振り返る20問診断です。">
+  <title>日本人の心・理念ENGAGEMENT診断</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">和</div>
+      <div>
+        <p class="eyebrow">JAPANESE HEART × ENGAGEMENT</p>
+        <h1>日本人の心・理念ENGAGEMENT診断</h1>
+      </div>
+    </header>
+
+    <main id="app" aria-live="polite">
+      <section id="intro-screen" class="screen active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="badge">全200問から毎回20問</span>
+            <h2>感謝を力に変え、<br>人と共に価値をつくる心を見つめる。</h2>
+            <p>日常や職場での行動をもとに、「感謝・貢献・創造」を中心とする価値観と、個人の尊厳や主体性との調和を振り返ります。</p>
+            <div class="summary-grid">
+              <div><strong>20</strong><span>設問／1回</span></div>
+              <div><strong>10</strong><span>診断尺度</span></div>
+              <div><strong>4</strong><span>価値観タイプ</span></div>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h3>回答のポイント</h3>
+            <ul>
+              <li>直近6か月の普段の行動で答える</li>
+              <li>「理想」より実際に近い選択をする</li>
+              <li>考えすぎず、最初の感覚を大切にする</li>
+            </ul>
+            <label class="consent-check">
+              <input type="checkbox" id="consent-checkbox">
+              <span>診断の注意事項を確認しました</span>
+            </label>
+            <button id="start-button" class="primary-button" disabled>診断を始める</button>
+            <button id="show-notes-button" class="text-button">注意事項を読む</button>
+          </div>
+        </div>
+
+        <div class="values-strip" aria-label="診断の中心価値">
+          <div><span>01</span><strong>感謝</strong><small>支えに気づき、恩をつなぐ</small></div>
+          <div><span>02</span><strong>貢献</strong><small>人や社会の役に立つ</small></div>
+          <div><span>03</span><strong>創造</strong><small>共に新しい価値を生む</small></div>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-topbar">
+          <button id="quit-button" class="icon-button" aria-label="診断を中断する">×</button>
+          <div class="progress-wrap">
+            <div class="progress-label"><span id="progress-text">1 / 20</span><span id="progress-percent">5%</span></div>
+            <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <p class="question-kicker">あなたの普段の行動について</p>
+          <h2 id="question-text"></h2>
+          <fieldset class="answer-scale" id="answer-scale">
+            <legend class="sr-only">当てはまる程度を選択してください</legend>
+          </fieldset>
+          <div class="scale-caption"><span>まったく<br>当てはまらない</span><span>とても<br>当てはまる</span></div>
+          <div class="quiz-actions">
+            <button id="back-button" class="secondary-button">前の設問</button>
+            <button id="next-button" class="primary-button" disabled>次へ</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="result-hero">
+          <p class="eyebrow">YOUR RESULT</p>
+          <p id="result-verdict" class="result-verdict"></p>
+          <h2 id="result-type"></h2>
+          <div class="score-ring" id="score-ring">
+            <div><strong id="overall-score">0</strong><span>/ 100</span></div>
+          </div>
+          <p id="result-summary" class="result-summary"></p>
+        </div>
+
+        <div class="result-grid">
+          <section class="result-card dimension-card">
+            <h3>2つの診断軸</h3>
+            <div class="dimension-row">
+              <div class="dimension-head"><span>日本人の心・共同体性</span><strong id="core-score">0</strong></div>
+              <div class="bar-track"><div id="core-bar" class="bar-fill"></div></div>
+              <p>感謝・貢献・責任・つながりを行動へ移す傾向</p>
+            </div>
+            <div class="dimension-row">
+              <div class="dimension-head"><span>主体性・健全なバランス</span><strong id="maturity-score">0</strong></div>
+              <div class="bar-track"><div id="maturity-bar" class="bar-fill"></div></div>
+              <p>同調や自己犠牲に偏らず、尊厳・公正・対話も守る傾向</p>
+            </div>
+          </section>
+
+          <section class="result-card">
+            <h3>あなたの特徴</h3>
+            <div id="strengths-list" class="insight-list"></div>
+          </section>
+        </div>
+
+        <section class="result-card axis-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">10 DIMENSIONS</p><h3>尺度別スコア</h3></div>
+            <span>今回出題された各2問から算出</span>
+          </div>
+          <div id="axis-results" class="axis-results"></div>
+        </section>
+
+        <section class="result-card advice-card">
+          <h3>次に意識したいこと</h3>
+          <div id="advice-list" class="advice-list"></div>
+        </section>
+
+        <div class="result-actions no-print">
+          <button id="restart-button" class="primary-button">別の20問で再診断</button>
+          <button id="print-button" class="secondary-button">結果を印刷・PDF保存</button>
+        </div>
+
+        <p class="result-note">この診断は価値観の傾向を振り返る自己理解ツールであり、国籍・民族性・政治思想・人格の優劣を判定するものではありません。採用・配置・昇進などの判断に単独で使用しないでください。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>日本人の心・理念ENGAGEMENT診断</p>
+      <button id="footer-notes-button" class="text-button">診断の考え方と注意事項</button>
+    </footer>
+  </div>
+
+  <dialog id="notes-dialog">
+    <div class="dialog-content">
+      <button id="close-notes-button" class="dialog-close" aria-label="閉じる">×</button>
+      <p class="eyebrow">ABOUT THIS DIAGNOSIS</p>
+      <h2>診断の考え方と注意事項</h2>
+      <p>本診断でいう「日本人の心」とは、国籍や血統ではなく、感謝を起点に真心をもって人とつながり、自らの役割を果たし、周囲と共に新しい価値を創造しようとする行動傾向を指します。</p>
+      <h3>結果の見方</h3>
+      <ul>
+        <li>中心価値は「感謝・貢献・創造」です。</li>
+        <li>共同体性だけでなく、個人の尊厳・自由・公正との健全な調和も測ります。</li>
+        <li>結果は固定的な性格ではなく、現在の行動傾向を示します。</li>
+      </ul>
+      <h3>利用上の注意</h3>
+      <ul>
+        <li>国籍、民族、政治思想、宗教、支持政党などを推定するものではありません。</li>
+        <li>採用や人事評価で使う場合も、職務能力・構造化面接・過去の具体的行動などと併せ、単独で合否を決めないでください。</li>
+        <li>回答と結果はブラウザ内で処理され、外部サーバーへ送信されません。</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
